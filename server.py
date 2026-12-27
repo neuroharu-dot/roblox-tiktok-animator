@@ -19,7 +19,12 @@ from mcp.server.fastmcp import FastMCP
 
 API_BASE = "https://api-singapore.klingai.com"
 MODEL = "kling-4.5-preview"
-mcp = FastMCP("Roblox TikTok Animator")
+mcp = FastMCP(
+    "Roblox TikTok Animator",
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", "8000")),
+    streamable_http_path="/mcp",
+)
 
 
 def _check_access(access_code: str) -> None:
@@ -158,10 +163,4 @@ def check_roblox_video_status(access_code: str, task_id: str) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "8000"))
-    mcp.run(
-        transport="streamable-http",
-        host="0.0.0.0",
-        port=port,
-        path="/mcp",
-    )
+    mcp.run(transport="streamable-http")
